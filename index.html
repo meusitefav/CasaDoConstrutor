@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa do Construtor - Aluguel de Equipamentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <style>
+    /* ===== RESET E BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #f8f9fa; color: #222; overflow-x: hidden; scroll-behavior: smooth; }
+
+    /* ===== BARRA DE CONTATO TOPO ===== */
+    .top-bar {
+      background-color: #003366;
+      color: white;
+      padding: 8px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+    .top-bar .contacts { display: flex; gap: 20px; flex-wrap: wrap; }
+    .top-bar a { color: white; text-decoration: none; transition: 0.3s; display: flex; align-items: center; }
+    .top-bar a:hover { color: #ffcc00; }
+    .top-bar i { color: #25d366; margin-right: 6px; font-size: 0.9rem; }
+    .top-bar .hours { display: flex; flex-direction: column; text-align: right; line-height: 1.2; }
+    .top-bar .hours i { color: #ffcc00; }
+
+    /* ===== MENU DE NAVEGAÇÃO ===== */
+    nav {
+      background-color: #004494;
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .logo { color: white; font-weight: 800; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; }
+    .logo span { color: #ffcc00; }
+    
+    .nav-links { display: flex; gap: 25px; list-style: none; }
+    .nav-links a { color: white; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+    .nav-links a:hover { color: #ffcc00; }
+
+    /* ===== CAPA / CARROSSEL ===== */
+    header { 
+      width: 100%; 
+      position: relative; 
+      overflow: hidden; 
+      aspect-ratio: 1920 / 600;
+      background: #eee;
+    }
+    
+    .slide { 
+      position: absolute; 
+      inset: 0; 
+      background-size: 100% 100%; 
+      background-position: center; 
+      background-repeat: no-repeat;
+      opacity: 0; 
+      transition: opacity 1s; 
+    }
+    
+    .slide.active { opacity: 1; }
+    
+    .carousel-indicators {
+      position: absolute;
+      bottom: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .dot {
+      width: 12px; height: 12px;
+      background-color: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+    .dot.active { background-color: #ffcc00; width: 30px; border-radius: 10px; }
+
+    /* ===== BUSCA ===== */
+    .search-container { background: white; padding: 25px 8%; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .search-box { max-width: 600px; margin: 0 auto; position: relative; }
+    .search-box input { width: 100%; padding: 15px 50px; border-radius: 50px; border: 2px solid #ddd; outline: none; font-size: 1rem; }
+    .search-box i { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: #0056b3; }
+
+    /* ===== VITRINE DE PRODUTOS ===== */
+    .products-section { padding: 60px 8%; text-align: center; }
+    .section-title h2 { color: #004494; font-size: 1.8rem; margin-bottom: 30px; }
+    .section-title span { color: #ffcc00; }
+    
+    .products-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+      gap: 30px; 
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: all 0.4s ease;
+      border: 1px solid #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .product-card.hidden { display: none; }
+    .product-card:hover { transform: translateY(-10px); border-color: #0056b3; }
+
+    .product-img { height: 220px; display: flex; align-items: center; justify-content: center; background: #fdfdfd; padding: 10px; }
+    .product-img img { max-width: 90%; max-height: 90%; object-fit: contain; }
+
+    .product-info { padding: 20px; text-align: center; border-top: 1px solid #f5f5f5; }
+    .product-info h3 { font-size: 1.1rem; color: #004494; margin-bottom: 15px; }
+
+    .btn-rent {
+      background: #25d366; color: white; padding: 12px; border-radius: 12px;
+      border: none; cursor: pointer; width: 100%; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s;
+    }
+
+    /* ===== SEÇÃO SOBRE NÓS ===== */
+    .about-section { background: #fff; padding: 80px 8%; border-top: 1px solid #eee; }
+    .about-container { max-width: 1000px; margin: 0 auto; }
+    .about-header { text-align: center; margin-bottom: 40px; }
+    .about-header h2 { color: #004494; font-size: 2.2rem; }
+    .about-content p { line-height: 1.8; color: #555; margin-bottom: 25px; text-align: justify; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 40px; }
+    .feature-item { background: #f8f9fa; padding: 25px; border-radius: 15px; border-left: 5px solid #ffcc00; }
+    .feature-item h4 { color: #004494; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+    .feature-item ul { list-style: none; color: #666; font-size: 0.9rem; }
+    .feature-item ul li { margin-bottom: 10px; position: relative; padding-left: 20px; }
+    .feature-item ul li::before { content: "✓"; position: absolute; left: 0; color: #25d366; font-weight: bold; }
+
+    /* ===== MODAL ===== */
+    #storeModal { 
+      display: none; position: fixed; inset: 0; 
+      background: rgba(0,0,0,0.7); z-index: 2000; 
+      align-items: center; justify-content: center; 
+      padding: 20px; backdrop-filter: blur(5px);
+    }
+    .modal-content { background: white; padding: 30px; border-radius: 20px; max-width: 450px; width: 100%; text-align: center; position: relative;}
+    .store-option { background: #f8f9fa; margin: 15px 0; padding: 18px; border-radius: 12px; cursor: pointer; text-align: left; transition: 0.3s; border: 1px solid #ddd; }
+    .store-option:hover { background: #eef6ff; border-color: #0056b3; transform: scale(1.02); }
+    .store-name { font-weight: 800; color: #004494; display: block; margin-bottom: 5px; }
+    .store-address { font-size: 0.75rem; color: #777; line-height: 1.4; display: block; }
+    .close-modal { position: absolute; right: 20px; top: 15px; cursor: pointer; font-size: 1.5rem; color: #bbb; }
+
+    footer { background: #003366; color: white; padding: 40px 8%; text-align: center; }
+
+    /* ===== RESPONSIVIDADE ===== */
+    @media (max-width: 768px) {
+      .top-bar { padding: 8px 5%; flex-direction: column; gap: 8px; text-align: center; }
+      .top-bar .contacts { gap: 8px; justify-content: center; }
+      .top-bar .hours { font-size: 0.65rem; text-align: center; }
+      
+      nav { padding: 15px 5%; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 0.7rem; }
+      
+      header { aspect-ratio: 16 / 9; }
+      .slide { background-size: cover; }
+      
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .product-img { height: 140px; }
+      .product-info h3 { font-size: 0.8rem; height: 35px; overflow: hidden; }
+      .btn-rent { font-size: 0.7rem; padding: 10px 5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="contacts">
+      <a href="https://wa.me/559930735333" target="_blank">
+        <i class="fab fa-whatsapp"></i> Loja 1 Centro: (99) 3073-5333
+      </a>
+      <a href="https://wa.me/559931995260" target="_blank">
+        <i class="fab fa-whatsapp"></i> Loja 2 J. América: (99) 3199-5260
+      </a>
+    </div>
+    <div class="hours">
+      <span><i class="fas fa-clock"></i> Seg a Sex: 07:30 às 17:30</span>
+      <span>Sáb: 07:30 às 11:30</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="logo">Casa do <span>Construtor</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Início</a></li>
+      <li><a href="#catalogo">Equipamentos</a></li>
+      <li><a href="#sobre">Sobre Nós</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="carousel">
+      <div class="slide active" style="background-image: url('https://i.imgur.com/w0M6oyf.jpeg');"></div>
+      <div class="slide" style="background-image: url('https://i.imgur.com/SCmXR1U.png');"></div>
+      <div class="slide" style="background-image: url('https://i.imgur.com/u9dF6qK.png');"></div>
+    </div>
+    <div class="carousel-indicators">
+      <span class="dot active" onclick="currentSlideFunc(0)"></span>
+      <span class="dot" onclick="currentSlideFunc(1)"></span>
+      <span class="dot" onclick="currentSlideFunc(2)"></span>
+    </div>
+  </header>
+
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="O que você deseja alugar?" onkeyup="filterProducts()">
+    </div>
+  </div>
+
+  <main class="products-section" id="catalogo">
+    <div class="section-title"><h2>Nosso <span>Catálogo</span></h2></div>
+    <div class="products-grid" id="catalog"></div>
+  </main>
+
+  <section class="about-section" id="sobre">
+    <div class="about-container">
+      <div class="about-header">
+        <h2>Conheça a nossa <span>História</span></h2>
+      </div>
+      <div class="about-content">
+        <p>
+          A <strong>Casa do Construtor</strong> é uma rede líder em locação de equipamentos para construção civil, reparos, limpeza e jardinagem. Fundada em 1993, oferecemos soluções completas para todas as etapas da sua obra, desde pequenas reformas até grandes empreendimentos.
+        </p>
+        <p>
+          Nosso foco é ser o parceiro estratégico do construtor, garantindo que você tenha acesso a equipamentos modernos, revisados e seguros sem a necessidade de grandes investimentos em compra e manutenção. Promovemos o aluguel como a alternativa mais inteligente e econômica do mercado.
+        </p>
+        <p>
+          <strong>Horário de Funcionamento:</strong><br>
+          • Segunda a Sexta: 07:30 às 17:30<br>
+          • Sábados: 07:30 às 11:30
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <h4><i class="fas fa-check-circle"></i> O Que Oferecemos</h4>
+          <ul>
+            <li>Mix completo de máquinas e ferramentas.</li>
+            <li>Equipamentos revisados por especialistas.</li>
+            <li>Soluções para jardinagem e limpeza pesada.</li>
+            <li>Atendimento técnico personalizado.</li>
+          </ul>
+        </div>
+        <div class="feature-item">
+          <h4><i class="fas fa-thumbs-up"></i> Nossos Diferenciais</h4>
+          <ul>
+            <li>Locação Garantida: Rapidez e eficiência.</li>
+            <li>Segurança em conformidade com as normas.</li>
+            <li>Suporte e orientação técnica na obra.</li>
+            <li>Melhor custo-benefício para o seu projeto.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="storeModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h3 style="color:#004494; margin-bottom:10px;">Onde deseja alugar?</h3>
+      <p style="font-size:0.9rem; color:#666; margin-bottom:20px;">Selecione a unidade mais próxima:</p>
+      
+      <div class="store-option" onclick="sendToStore(1)">
+        <span class="store-name">LOJA 1 - CENTRO</span>
+        <span class="store-address">AV DES. TACITO DE CALDAS N 34, CENTRO</span>
+      </div>
+
+      <div class="store-option" onclick="sendToStore(2)">
+        <span class="store-name">LOJA 2 - JARDIM AMÉRICA</span>
+        <span class="store-address">BR 222, N 114, JARDIM AMERICA</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>Casa do Construtor</strong> - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    let itemSelecionado = "";
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    let currentSlide = 0;
+    let slideInterval;
+
+    // --- LOGICA DO MODAL ---
+    function openModal(equipamento) {
+      itemSelecionado = equipamento;
+      document.getElementById('storeModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('storeModal').style.display = 'none';
+    }
+
+    function sendToStore(loja) {
+      const msg = encodeURIComponent(`Olá! Gostaria de alugar um(a) ${itemSelecionado}.`);
+      let numero = (loja === 1) ? "559930735333" : "559931995260";
+      window.open(`https://wa.me/${numero}?text=${msg}`, '_blank');
+      closeModal();
+    }
+
+    // --- CARROSSEL ---
+    function showSlide(index) {
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => d.classList.remove('active'));
+      
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+      resetTimer();
+    }
+
+    function currentSlideFunc(n) {
+      showSlide(n);
+    }
+
+    function nextSlide() {
+      let next = (currentSlide + 1) % slides.length;
+      showSlide(next);
+    }
+
+    function resetTimer() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    // --- PRODUTOS E BUSCA ---
+    const equipamentos = [
+      { nome: "Betoneira", imagem: "https://i.imgur.com/zaaSFTT.png" },
+      { nome: "Compactador", imagem: "https://i.imgur.com/7GsySpa.png" },
+      { nome: "Aspirador de Pó", imagem: "https://i.imgur.com/oHC4jSz.png" },
+      { nome: "Rompedor", imagem: "https://i.imgur.com/D3y243e.png" },
+      { nome: "Martelete", imagem: "https://i.imgur.com/CeUZyxP.png" },
+      { nome: "Container", imagem: "https://i.imgur.com/vsc7uzw.png" },
+      { nome: "Lavadora AP", imagem: "https://i.imgur.com/MaPLAUZ.png" },
+      { nome: "Andaimes", imagem: "https://i.imgur.com/yuQtva5.png" },
+      { nome: "Gerador", imagem: "https://i.imgur.com/llBuvsW.png" },
+      { nome: "Extratora", imagem: "https://i.imgur.com/0bUC34f.png" },
+      { nome: "Cortadora de Piso", imagem: "https://i.imgur.com/SRH9ogS.png" },
+      { nome: "Motobomba", imagem: "https://i.imgur.com/xpgu4ps.png" },
+      { nome: "Escada", imagem: "https://i.imgur.com/IccqDaN.png" },
+      { nome: "Guincho de Coluna", imagem: "https://i.imgur.com/ftwqsc6.png" },
+      { nome: "Roçadeira", imagem: "https://i.imgur.com/vfjht3f.png" },
+      { nome: "Compressor", imagem: "https://i.imgur.com/cqoCDPW.png" },
+      { nome: "Vibrador de Concreto", imagem: "https://i.imgur.com/652WcCq.png" },
+      { nome: "Bomba d'Água", imagem: "https://i.imgur.com/68eAmxO.png" },
+      { nome: "Placa Vibratória", imagem: "https://i.imgur.com/cWq9cIP.png" },
+      { nome: "Acabadora de Piso", imagem: "https://i.imgur.com/wGs28WU.jpeg" }
+    ];
+
+    function renderProducts() {
+      const catalog = document.getElementById('catalog');
+      
+      catalog.innerHTML = equipamentos.map(item => `
+        <div class="product-card">
+          <div class="product-img">
+            <img src="${item.imagem}" alt="${item.nome}" loading="lazy">
+          </div>
+          <div class="product-info">
+            <h3>${item.nome}</h3>
+            <button onclick="openModal('${item.nome}')" class="btn-rent">
+              <i class="fab fa-whatsapp"></i> ALUGAR
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('.product-card').forEach(card => {
+        const title = card.querySelector('h3').innerText.toLowerCase();
+        card.classList.toggle('hidden', !title.includes(input));
+      });
+    }
+
+    // Inicialização
+    window.onclick = function(event) {
+      const modal = document.getElementById('storeModal');
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+
+    renderProducts();
+    resetTimer();
+  </script>
+
+</body>
+</html>
