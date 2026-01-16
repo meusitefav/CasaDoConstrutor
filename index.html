@@ -56,13 +56,13 @@
       position: relative; 
       overflow: hidden; 
       aspect-ratio: 1920 / 600;
-      background: #eee;
+      background: #004494; /* Cor de fundo caso a imagem não preencha tudo */
     }
     
     .slide { 
       position: absolute; 
       inset: 0; 
-      background-size: 100% 100%; 
+      background-size: cover; /* Desktop mantém cover para preencher bem */
       background-position: center; 
       background-repeat: no-repeat;
       opacity: 0; 
@@ -169,12 +169,19 @@
       .top-bar .contacts { gap: 8px; justify-content: center; }
       .top-bar .hours { font-size: 0.65rem; text-align: center; }
       
-      nav { padding: 15px 5%; }
+      nav { padding: 10px 5%; }
       .nav-links { gap: 12px; }
       .nav-links a { font-size: 0.7rem; }
       
-      header { aspect-ratio: 16 / 9; }
-      .slide { background-size: cover; }
+      /* AJUSTE DO BANNER MOBILE */
+      header { 
+        aspect-ratio: auto; 
+        height: 250px; /* Altura fixa para não ficar muito pequeno */
+      }
+      .slide { 
+        background-size: contain; /* Garante que a imagem apareça inteira */
+        background-color: #004494; /* Fundo para as bordas não ficarem vazias */
+      }
       
       .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .product-img { height: 140px; }
@@ -305,7 +312,6 @@
     let currentSlide = 0;
     let slideInterval;
 
-    // --- LOGICA DO MODAL ---
     function openModal(equipamento) {
       itemSelecionado = equipamento;
       document.getElementById('storeModal').style.display = 'flex';
@@ -322,7 +328,6 @@
       closeModal();
     }
 
-    // --- CARROSSEL ---
     function showSlide(index) {
       slides.forEach(s => s.classList.remove('active'));
       dots.forEach(d => d.classList.remove('active'));
@@ -347,7 +352,6 @@
       slideInterval = setInterval(nextSlide, 5000);
     }
 
-    // --- PRODUTOS E BUSCA ---
     const equipamentos = [
       { nome: "Betoneira", imagem: "https://i.imgur.com/zaaSFTT.png" },
       { nome: "Compactador", imagem: "https://i.imgur.com/7GsySpa.png" },
@@ -373,7 +377,6 @@
 
     function renderProducts() {
       const catalog = document.getElementById('catalog');
-      
       catalog.innerHTML = equipamentos.map(item => `
         <div class="product-card">
           <div class="product-img">
@@ -397,7 +400,6 @@
       });
     }
 
-    // Inicialização
     window.onclick = function(event) {
       const modal = document.getElementById('storeModal');
       if (event.target == modal) {
